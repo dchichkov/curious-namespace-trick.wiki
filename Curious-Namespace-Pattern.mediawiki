@@ -72,4 +72,6 @@ It is pretty neat, as:
 * And with template type definitions (via C++ 11 using syntax);
 * Common implementations are still available in the original namespace to test again platform-specific code;
 
-   The sample code is available here:
+The sample code is available here:
+* https://github.com/dchichkov/curious-namespace-pattern/blob/master/func.cpp
+* https://github.com/dchichkov/curious-namespace-pattern/blob/master/templ.cpp
