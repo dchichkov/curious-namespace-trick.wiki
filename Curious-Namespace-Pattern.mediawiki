@@ -1,4 +1,4 @@
-<b>or Limited static polymorphism in C   via 'inline namespace'</b>
+<b>or Limited static polymorphism in C/C++ via 'inline namespace'</b>
 
 Yet another approach to achieve limited static polymorphism in C++. This technique is an alternative to weak linking,  CRTP, traits, etc. and allows limited static polymorphism for functions, template functions and template types. Pretty clean approach actually, considering the alternatives...
 
