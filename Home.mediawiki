@@ -7,16 +7,16 @@ Let's start with the following code in the math library. It implements add() fun
   inline void dot() {add();}
 </source>
 
-Now, for arm platform we've got fast platform-specific add()! And want to statically overwrite old add(), defined in the math.h.  We want it to be nicely inlined. Classic way of doing it is CRTP, or preprocessor tricks, or weak linking. Here's another way with namespaces: 
+Now, we also have faster add() implementation for the arm platform. We want to override common implementation and we want it to be nicely inlined too.  Here are the steps:
 
-So in the math.h code we add '_' in the function definitions, but not in the function calls...
+1. In the math.h code we add '_' in the function definitions, but not in the function calls...
 <source lang="cpp">
   // math.h
   inline void add_() {}
   inline void dot_() {add();}
 </source>
 
-And after every function we add the following aliasing magic:
+2. And after every function we add the following aliasing magic:
 <source lang="cpp">
    inline namespace platform {inline void add() {add_();}}
 </source>
@@ -38,7 +38,7 @@ So our code would look like this:
 </source>
 
 
-And now we all we have to do is to define platform specific add_(),
+3. We define platform specific add_():
 <source lang="cpp">
   // arm/math.h
   namespace arm {
@@ -46,7 +46,11 @@ And now we all we have to do is to define platform specific add_(),
   }
 </source>
 
-And the main code would pick up platform specific add_ from namespace arm, if we just say #define platform arm!
+4. We build the code with platform defined as arm  (i.e. g++ -Dplatform=arm)
+<source lang="cpp">
+#define platform arm
+</source>
+
 During compilation, preprocessor will replace 'platform' with 'arm', as a result we'll get following aliasing magic:
   inline namespace arm {inline void add() {add_();}}
 
