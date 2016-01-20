@@ -64,4 +64,12 @@ So if <code>add_()</code> is defined in the arm namespace the: <code lang="cpp" 
 
 And if <code>add_()</code> is not defined in the arm namespace the: <code>void add() {add_();}</code>  will pick <code>add_()</code> from outer common namespace. And will define <code>add()</code> in the main namespace.
 
-Same trick works with template functions. And with template type definitions (via C++ 11 using syntax).  The sample code is available here:
+
+It is pretty neat, as:
+* Common/platform specific functions reside in the correct namespaces;
+* Different platform can override different sets of functions seamlessly;
+* Same trick works with template functions;
+* And with template type definitions (via C++ 11 using syntax);
+* Common implementations are still available in the original namespace to test again platform-specific code;
+
+   The sample code is available here:
