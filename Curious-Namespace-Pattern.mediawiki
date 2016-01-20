@@ -56,7 +56,9 @@ So our code would look like this:
 </source>
 
 During compilation, preprocessor will replace 'platform' with 'arm', as a result we'll get following aliasing magic:
+<source lang="cpp">
   inline namespace arm {void add() {add_();}}
+</source>
 
 So if add_() is defined in the arm namespace the: inline void add() {add_();}  will pick it from it. And will define add() in the main namespace.
 
