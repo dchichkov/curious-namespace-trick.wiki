@@ -11,7 +11,7 @@ Let's start with the following code in the math library. It implements add() fun
 
 Now, we also have a faster add() implementation for arm platform. We want to override common implementation and we want it to be nicely inlined too.  Here are the steps:
 
-1. In the math.h code we add '_' in the function definitions, but not in the function calls...
+1. In the common code we add '_' in the function definitions, but not in the function calls...
 <source lang="cpp">
   // math.h
   inline void add_() {}
