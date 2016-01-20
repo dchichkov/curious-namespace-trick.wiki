@@ -73,5 +73,5 @@ It is pretty neat, as:
 * Common implementations are still available in the original namespace to test again platform-specific code;
 
 The sample code is available here:
-* [https://github.com/dchichkov/curious-namespace-pattern/blob/master/func.cpp]
-* [https://github.com/dchichkov/curious-namespace-pattern/blob/master/templ.cpp]
+* [https://github.com/dchichkov/curious-namespace-pattern/blob/master/func.cpp] [https://raw.githubusercontent.com/dchichkov/curious-namespace-pattern/master/func.cpp raw]
+* [https://github.com/dchichkov/curious-namespace-pattern/blob/master/templ.cpp] [https://raw.githubusercontent.com/dchichkov/curious-namespace-pattern/master/templ.cpp raw]
