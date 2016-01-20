@@ -7,7 +7,7 @@ Let's start with the following code in the math library. It implements add() fun
   inline void dot() {add();}
 </source>
 
-Now, for arm platform we've got fast platform-specific add()! And want to statically overwrite old add(), defined in the math.h.  We want it to be nicely inlined.  Classic way of doing it is CRTP, or preprocessor tricks, or weak linking. Here's another way with namespaces: 
+Now, for arm platform we've got fast platform-specific add()! And want to statically overwrite old add(), defined in the math.h.  We want it to be nicely inlined. Classic way of doing it is CRTP, or preprocessor tricks, or weak linking. Here's another way with namespaces: 
 
 So in the math.h code we add '_' in the function definitions, but not in the function calls...
 <source lang="cpp">
