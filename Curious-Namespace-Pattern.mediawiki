@@ -44,7 +44,9 @@ So our code would look like this:
 <source lang="cpp">
   // arm/math.h
   namespace arm {
-    template<typename T> inline void add_() {}
+    inline void add_() {
+      // very fast arm code
+    }
   }
 </source>
 
