@@ -60,7 +60,7 @@ During compilation, preprocessor will replace 'platform' with 'arm', as a result
   inline namespace arm {void add() {add_();}}
 </source>
 
-So if add_() is defined in the arm namespace the: inline void add() {add_();}  will pick it from it. And will define add() in the main namespace.
+So if add_() is defined in the arm namespace the: <source lang="cpp" inlined> inline void add() {add_();}  </source> will pick it from it. And will define add() in the main namespace.
 
 And if add_() is not defined in the arm namespace the: void add() {add_();}  will pick add_() from outer common namespace. And will define add() in the main namespace.
 
