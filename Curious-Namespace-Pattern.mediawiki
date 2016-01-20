@@ -2,28 +2,28 @@
 
 This technique is an alternative to weak linking,  CRTP, traits, etc. and allows limited static polymorphism for functions, template functions and template types. Pretty clean approach actually, considering the alternatives...
 
-Let's start with the following code in the math library. It implements add() function and dot() function that calls add():
+Let's start with the following code in the math library. It implements <code>add()</code> function and <code>dot()</code> function that calls <code>add()</code>:
 <source lang="cpp">
   // math.h
   void add() {}
   void dot() {add();}
 </source>
 
-Now, we also have a faster add() implementation for arm platform. We want to override common implementation and we want it to be nicely inlined too.  Here are the steps:
+Now, we also have a faster <code>add()</code> implementation for arm platform. We want to override common implementation and we want it to be nicely inlined too!  Here are the steps:
 
-1. In the common code we add '_' in the function definitions (but not in the function calls):
+1. In the common code we put '_' in the function definitions (but not in the function calls):
 <source lang="cpp">
   // math.h
   void add_() {}
   void dot_() {add();}
 </source>
 
-2. And after every function we add the following aliasing magic:
+2. And after every function we include the following aliasing magic:
 <source lang="cpp">
-   inline namespace platform {inline void add() {add_();}}
+   inline namespace platform {void add() {add_();}}
 </source>
 
-So our code would look like this:
+So our resulting code would look like this:
 <source lang="cpp">
   // math.h
   void add_() {
