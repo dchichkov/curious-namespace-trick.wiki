@@ -5,8 +5,8 @@ This technique is an alternative to weak linking,  CRTP, traits, etc. and allows
 Let's start with the following code in the math library. It implements add() function and dot() function that calls add():
 <source lang="cpp">
   // math.h
-  inline void add() {}
-  inline void dot() {add();}
+  void add() {}
+  void dot() {add();}
 </source>
 
 Now, we also have a faster add() implementation for arm platform. We want to override common implementation and we want it to be nicely inlined too.  Here are the steps:
@@ -14,8 +14,8 @@ Now, we also have a faster add() implementation for arm platform. We want to ove
 1. In the common code we add '_' in the function definitions (but not in the function calls):
 <source lang="cpp">
   // math.h
-  inline void add_() {}
-  inline void dot_() {add();}
+  void add_() {}
+  void dot_() {add();}
 </source>
 
 2. And after every function we add the following aliasing magic:
@@ -26,17 +26,17 @@ Now, we also have a faster add() implementation for arm platform. We want to ove
 So our code would look like this:
 <source lang="cpp">
   // math.h
-  inline void add_() {
+  void add_() {
      //
      // wonderfull code
      //
-  } inline namespace platform {inline void add() {add_();}}
+  } inline namespace platform {void add() {add_();}}
 
   inline void dot_() {
      // wonderful code
      add();              // we call add here :)
      // more code
-  } inline namespace platform {inline void dot() {dot_();}}
+  } inline namespace platform {void dot() {dot_();}}
 </source>
 
 
@@ -44,7 +44,7 @@ So our code would look like this:
 <source lang="cpp">
   // arm/math.h
   namespace arm {
-    inline void add_() {
+    void add_() {
       // very fast arm code
     }
   }
@@ -56,11 +56,11 @@ So our code would look like this:
 </source>
 
 During compilation, preprocessor will replace 'platform' with 'arm', as a result we'll get following aliasing magic:
-  inline namespace arm {inline void add() {add_();}}
+  inline namespace arm {void add() {add_();}}
 
-So if add_() is defined in the arm namespace, inline void add() {add_();}  will pick it from it. And will define add() in the main namespace.
+So if add_() is defined in the arm namespace the: inline void add() {add_();}  will pick it from it. And will define add() in the main namespace.
 
-And if add_() is not defined in the arm namespace, inline void add() {add_();}  will pick add_() from outer common namespace. And will define add() in the main namespace.
+And if add_() is not defined in the arm namespace the: void add() {add_();}  will pick add_() from outer common namespace. And will define add() in the main namespace.
 
 
 Same trick works with template functions and template type definitions (via using syntax).  The sample code is available here:
