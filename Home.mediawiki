@@ -1,0 +1,59 @@
+Yet another approach to achieve limited static polymorphism in C++, an alternative to weak linking,  CRTP, traits, etc.  Pretty clean approach actually, considering the alternatives...
+
+So imagine the following code in the math library implementing add() function and dot() function that calls add():
+<source lang="cpp">
+  // math.h
+  inline void add() {}
+  inline void dot() {add();}
+</source>
+
+Now, for arm platform we've got platform-specific add() and want statically overwrite old add(), defined in the math.h
+And we want it to be nicely inlined too.  Classic way of doing it is CRTP, or preprocessor tricks, or weak linking. Here's another way with namespaces: 
+
+So in the math.h code we add '_' in the function definitions, but not in the function calls...
+<source lang="cpp">
+  // math.h
+  inline void add_() {}
+  inline void dot_() {add();}
+</source>
+
+And after every function we add the following aliasing magic:
+<source lang="cpp">
+   inline namespace platform {inline void add() {add_();}}
+</source>
+
+So our code would look like this:
+<source lang="cpp">
+  // math.h
+  inline void add_() {
+     //
+     // wonderfull code
+     //
+  } inline namespace platform {inline void add() {add_();}}
+
+  inline void dot_() {
+     // wonderful code
+     add();              // we call add here :)
+     // more code
+  } inline namespace platform {inline void dot() {dot_();}}
+</source>
+
+
+And now we all we have to do is to define platform specific add_(),
+<source lang="cpp">
+  // arm/math.h
+  namespace arm {
+    template<typename T> inline void add_() {}
+  }
+</source>
+
+And the main code would pick up platform specific add_ from namespace arm, if we just say #define platform arm!
+During compilation, preprocessor will replace 'platform' with 'arm', as a result we'll get following aliasing magic:
+  inline namespace arm {inline void add() {add_();}}
+
+So if add_() is defined in the arm namespace, inline void add() {add_();}  will pick it from it. And will define add() in the main namespace.
+
+And if add_() is not defined in the arm namespace, inline void add() {add_();}  will pick add_() from outer common namespace. And will define add() in the main namespace.
+
+
+Same trick works with template functions and template type definitions (via using syntax).  The sample code is available here:
