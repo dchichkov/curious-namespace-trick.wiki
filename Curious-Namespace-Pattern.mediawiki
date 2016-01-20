@@ -9,7 +9,7 @@ Let's start with the following code in the math library. It implements add() fun
   inline void dot() {add();}
 </source>
 
-Now, we also have faster add() implementation for the arm platform. We want to override common implementation and we want it to be nicely inlined too.  Here are the steps:
+Now, we also have a faster add() implementation for arm platform. We want to override common implementation and we want it to be nicely inlined too.  Here are the steps:
 
 1. In the math.h code we add '_' in the function definitions, but not in the function calls...
 <source lang="cpp">
