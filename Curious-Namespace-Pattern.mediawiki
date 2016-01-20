@@ -1,6 +1,6 @@
 <b>or Limited static polymorphism in C/C++ via 'inline namespace'</b>
 
-This technique is an alternative to weak linking,  CRTP, traits, etc. and allows limited static polymorphism for functions, template functions and template types. Pretty clean approach actually, considering the alternatives...
+This technique is an alternative to weak linking,  CRTP, traits, etc. and allows limited static polymorphism for functions, template functions and template types. 
 
 Let's start with the following code in the math library. It implements <code>add()</code> function and <code>dot()</code> function that calls <code>add()</code>:
 <source lang="cpp">
