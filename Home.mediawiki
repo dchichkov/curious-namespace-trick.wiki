@@ -1,14 +1,13 @@
 Yet another approach to achieve limited static polymorphism in C++. An alternative to weak linking,  CRTP, traits, etc.  Pretty clean approach actually, considering the alternatives...
 
-So imagine the following code in the math library implementing add() function and dot() function that calls add():
+Let's start with the following code in the math library. It implements add() function and dot() function that calls add():
 <source lang="cpp">
   // math.h
   inline void add() {}
   inline void dot() {add();}
 </source>
 
-Now, for arm platform we've got platform-specific add() and want statically overwrite old add(), defined in the math.h
-And we want it to be nicely inlined too.  Classic way of doing it is CRTP, or preprocessor tricks, or weak linking. Here's another way with namespaces: 
+Now, for arm platform we've got fast platform-specific add()! And want to statically overwrite old add(), defined in the math.h.  We want it to be nicely inlined.  Classic way of doing it is CRTP, or preprocessor tricks, or weak linking. Here's another way with namespaces: 
 
 So in the math.h code we add '_' in the function definitions, but not in the function calls...
 <source lang="cpp">
