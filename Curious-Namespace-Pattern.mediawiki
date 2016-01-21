@@ -87,7 +87,7 @@ To test:
 <pre>
 To test:
  wget https://raw.githubusercontent.com/dchichkov/curious-namespace-pattern/master/templ.cpp
- g++ templ.cpp -Dplatform= ; ./a.out 
+ g++ templ.cpp -Dplatform=common ; ./a.out 
  common T add
  g++ templ.cpp -Dplatform=arm ; ./a.out 
  arm T add
