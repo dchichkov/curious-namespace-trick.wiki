@@ -75,6 +75,7 @@ It is pretty neat, as:
 The sample code is available here:
 * [https://github.com/dchichkov/curious-namespace-pattern/blob/master/func.cpp] [https://raw.githubusercontent.com/dchichkov/curious-namespace-pattern/master/func.cpp  [raw]]
 <pre>
+To test:
  wget https://raw.githubusercontent.com/dchichkov/curious-namespace-pattern/master/func.cpp
  g++ func.cpp -Dplatform=common ; ./a.out 
  common add
@@ -83,3 +84,11 @@ The sample code is available here:
 </pre>
 
 * [https://github.com/dchichkov/curious-namespace-pattern/blob/master/templ.cpp] [https://raw.githubusercontent.com/dchichkov/curious-namespace-pattern/master/templ.cpp  [raw]]
+<pre>
+To test:
+ wget https://raw.githubusercontent.com/dchichkov/curious-namespace-pattern/master/templ.cpp
+ g++ templ.cpp -Dplatform= ; ./a.out 
+ common add
+ g++ templ.cpp -Dplatform=arm ; ./a.out 
+ arm add
+</pre>
