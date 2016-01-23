@@ -20,7 +20,7 @@ Now, we have some common <code>add()</code> and <code>dot()</code> code, and we 
 
 2. And after every function we include the following aliasing magic:
 <source lang="cpp">
-   inline namespace platform {void add() {add_();}}
+   inline namespace PLATFORM {void add() {add_();}}
 </source>
 
 So our resulting code would look like this:
@@ -30,13 +30,13 @@ So our resulting code would look like this:
      //
      // wonderfull code
      //
-  } inline namespace platform {void add() {add_();}}
+  } inline namespace PLATFORM {void add() {add_();}}
 
   inline void dot_() {
      // wonderful code
      add();              // we call add here :)
      // more code
-  } inline namespace platform {void dot() {dot_();}}
+  } inline namespace PLATFORM {void dot() {dot_();}}
 </source>
 
 
@@ -50,12 +50,9 @@ So our resulting code would look like this:
   }
 </source>
 
-4. We build the code with platform defined as arm  (i.e. g++ -Dplatform=arm)
-<source lang="cpp">
-#define platform arm
-</source>
+4. We build the code with platform defined as arm  (i.e. g++ -DPLATFORM=arm)
 
-During compilation, preprocessor will replace 'platform' with 'arm', as a result we'll get following aliasing magic:
+During compilation, preprocessor will replace 'PLATFORM' with 'arm', as a result we'll get following aliasing magic:
 <source lang="cpp">
   inline namespace arm {void add() {add_();}}
 </source>
@@ -77,9 +74,9 @@ The sample code is available here:
 <pre>
 To test:
  wget https://raw.githubusercontent.com/dchichkov/curious-namespace-trick/master/func.cpp
- g++ func.cpp -Dplatform=common ; ./a.out 
+ g++ func.cpp -DPLATFORM=common ; ./a.out 
  common add
- g++ func.cpp -Dplatform=arm ; ./a.out 
+ g++ func.cpp -DPLATFORM=arm ; ./a.out 
  arm add
 </pre>
 
@@ -87,8 +84,8 @@ To test:
 <pre>
 To test:
  wget https://raw.githubusercontent.com/dchichkov/curious-namespace-trick/master/templ.cpp
- g++ templ.cpp -Dplatform=common ; ./a.out 
+ g++ templ.cpp -DPLATFORM=common ; ./a.out 
  common T add
- g++ templ.cpp -Dplatform=arm ; ./a.out 
+ g++ templ.cpp -DPLATFORM=arm ; ./a.out 
  arm T add
 </pre>
